@@ -1,0 +1,45 @@
+<html>
+<head>
+  <title>Django Employee</title>
+</head>
+<body>
+  <h1>Welcome to Django!</h1>
+  <h2> My first employee page design</h2>
+
+
+ 
+  <table style="width:90%; margin:30px auto; border-collapse:collapse; background:#fff; box-shadow:0 4px 10px rgba(0,0,0,0.1); border-radius:10px; overflow:hidden; font-family:Arial;">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Employee Name</th>
+            <th>Employee Age</th>
+            <th>Employee Details</th>
+            <th>Employee Updated At</th>
+            <th>Employee Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+       
+       {% for emp in employee %}
+        <tr>
+            <td> {{forloop.counter}} </td>
+            <td> {{emp.employee_name}} </td>
+            <td>{{emp.employee_age}}</td>
+            <td>{{emp.employee_details}}</td>
+            <td>{{emp.employee_update}}</td>
+            <td><form action="{% url 'delete_employee' emp.id %}" method="POST" style="display:inline;">
+                {% csrf_token %}    
+                <button type="submit">Delete</button>
+                </form> | | Edit
+            </td>
+        </tr>
+        {% endfor %}
+         
+       
+    </tbody>
+</table>
+
+</body>
+
+</html>

@@ -1,0 +1,45 @@
+<html>
+<head>
+  <title>Django Home</title>
+</head>
+<body>
+  <h1>Welcome to Django!</h1>
+  <h2> My first home page design</h2>
+
+
+ 
+  <table style="width:90%; margin:30px auto; border-collapse:collapse; background:#fff; box-shadow:0 4px 10px rgba(0,0,0,0.1); border-radius:10px; overflow:hidden; font-family:Arial;">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Details</th>
+            <th>Updated At</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+       
+       {% for st in studento %}
+        <tr>
+            <td> {{forloop.counter}} </td>
+            <td> {{st.name}} </td>
+            <td>{{st.age}}</td>
+            <td>{{st.details}}</td>
+            <td>{{st.updated_at}}</td>
+            <td><form action="{% url 'delete_student' st.id %}" method="POST" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit">Delete</button>
+                </form> | | Edit
+            </td>
+        </tr>
+        {% endfor %}
+         
+       
+    </tbody>
+</table>
+
+</body>
+
+</html>
